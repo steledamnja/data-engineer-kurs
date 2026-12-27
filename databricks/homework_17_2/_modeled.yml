@@ -5,10 +5,8 @@ models:
     description: >
       Jedan red predstavlja jednu kombinaciju meseca i zone.
       Pri prvom pokretanju obrađuju se svi podaci.
-      Pri narednim pokretanjima obrađuju se poslednji
-      evidentirani mesec i noviji meseci.
-      Kombinacija mesec_key i zona_key omogućava
-      ažuriranje postojećih redova bez duplikata.
+      Pri narednim pokretanjima obrađuju se poslednji evidentirani mesec i noviji meseci.
+      Kombinacija mesec_key i zona_key omogućava ažuriranje postojećih redova bez duplikata.
     columns:
       - name: mesec_key
         description: Mesec u formatu YYYY-MM.
@@ -54,8 +52,7 @@ models:
   - name: agg_dostave_po_zoni
     description: >
       Jedan red predstavlja jednu zonu preuzimanja.
-      Jinja uslov omogućava filtriranje porudžbina
-      čija je vrednost veća od 1000 RSD.
+      Jinja uslov omogućava filtriranje porudžbina čija je vrednost veća od 1000 RSD.
     columns:
       - name: zona_key
         description: Identifikator zone preuzimanja.

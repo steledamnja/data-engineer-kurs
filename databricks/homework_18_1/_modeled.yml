@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: fact_mesecne_dostave_po_zoni
+    description: >
+      Jedan red predstavlja jednu kombinaciju meseca i zone.
+      Pri prvom pokretanju obrađuju se svi podaci.
+      Pri narednim pokretanjima obrađuju se poslednji evidentirani mesec i noviji meseci.
+      Kombinacija mesec_key i zona_key omogućava ažuriranje postojećih redova bez duplikata.
+    columns:
+      - name: mesec_key
+        description: Mesec u formatu YYYY-MM.
+      - name: zona_key
+        description: Identifikator zone preuzimanja.
+      - name: broj_dostava
+        description: Ukupan broj dostava.
+      - name: ukupna_udaljenost_km
+        description: Ukupna pređena udaljenost u kilometrima.
+      - name: prosecna_udaljenost_km
+        description: Prosečna udaljenost u kilometrima, zaokružena na dve decimale.
+
+  - name: agg_dostave_po_nacinu_placanja
+    description: Jedan red predstavlja jedan način plaćanja.
+    columns:
+      - name: payment_type
+        description: Način plaćanja.
+      - name: broj_dostava
+        description: Ukupan broj dostava po načinu plaćanja.
+      - name: ukupna_vrednost
+        description: Ukupna vrednost porudžbina u RSD.
+      - name: prosecna_vrednost_dostave
+        description: Prosečna vrednost porudžbine u RSD.
+      - name: procenat_u_ukupnom_broju
+        description: Udeo načina plaćanja u ukupnom broju dostava, izražen u procentima.
+
+  - name: agg_vrednost_po_sluzbi
+    description: Jedan red predstavlja jednu kurirsku službu.
+    columns:
+      - name: naziv_sluzbe
+        description: Naziv kurirske službe.
+      - name: broj_dostava
+        description: Ukupan broj dostava po kurirskoj službi.
+      - name: ukupna_vrednost
+        description: Zbir naplaćenih naknada za dostavu po kurirskoj službi, u RSD.
+      - name: zona_1
+        description: Broj dostava za zonu 1.
+      - name: zona_2
+        description: Broj dostava za zonu 2.
+      - name: zona_3
+        description: Broj dostava za zonu 3.
+
+  - name: agg_dostave_po_zoni
+    description: >
+      Jedan red predstavlja jednu zonu preuzimanja.
+      Jinja uslov omogućava filtriranje porudžbina čija je vrednost veća od 1000 RSD.
+    columns:
+      - name: zona_key
+        description: Identifikator zone preuzimanja.
+      - name: broj_dostava
+        description: Ukupan broj dostava po zoni.
+      - name: prosecna_vrednost_dostave
+        description: Prosečna vrednost porudžbine u RSD.
+      - name: prosecno_trajanje_min
+        description: Prosečno trajanje dostave u minutima.
+
+  - name: fact_dnevni_pregled_po_nacinu_placanja
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "concat(cast(datum_key as string), '|', payment_type)"
+    columns:
+      - name: datum_key
+        data_tests:
+          - not_null
+      - name: payment_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["1", "2", "3"]
+              config:
+                severity: warn
